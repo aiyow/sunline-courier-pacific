@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sunline Courier</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="sunline.svg"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/wheel.css">
+<link rel="stylesheet" href="css/lobby.css">
+<canvas id="view"></canvas><div id="tag">MIRA <b>!</b></div>
+<main hidden id="hud">
+<div id="hurt" hidden></div><div id="health"></div><div id="transport" hidden></div>
+<button id="gear">Fists</button><div id="reticle" hidden></div><div id="score" hidden></div>
+<canvas id="map" title="Open map (M)" width="200" height="200"></canvas>
+<button id="expand" aria-label="Fullscreen" title="Fullscreen (F11 or button)">⛶</button><button id="pauseBtn" aria-label="Pause">Ⅱ</button><div id="info"></div><div id="area"></div><button id="sound">Mute</button>
+<div hidden id="speed"></div><div id="note"></div>
+<aside hidden id="mobile">
+<button id="aim">Aim</button><button id="reload">Reload</button><button id="horn" hidden>Horn</button>
+<button id="fire">Fire</button>
+<div id="stick"><div id="knob"></div></div>
+<button id="act" hidden>Action</button><button id="run">Sprint</button>
+<button hidden id="drift">Drift</button><button id="jump">Jump</button><button id="cam">View</button>
+</aside>
+</main>
+<section id="inventory" hidden aria-label="Weapon selection">
+<article><button id="closeWheel"><small id="availableCount"></small><strong id="selectedName"></strong><span>Close ×</span></button>
+<nav id="choices"></nav></article></section>
+<section hidden id="lobby">
+<article>
+<header><b>SUNLINE　 /　 ONLINE</b><button id="backRoom">Back</button></header>
+<main id="entrance">
+<h2>Ride with friends</h2>
+<label>Nickname<input id="nick" maxlength="14" placeholder="Choose a nickname" autocomplete="off"></label>
+<button id="hostRoom" class="gold">＋ Create lobby</button>
+<label>Invite code</label>
+<nav><input id="invite" aria-label="Invite code" maxlength="12" placeholder="7 characters" autocapitalize="characters" spellcheck="false"><button id="joinRoom">Join lobby</button></nav>
+</main>
+<main hidden id="room">
+<nav><input id="roomCode" readonly aria-label="Your invite code"><button id="copyRoom">Copy code</button></nav>
+<p id="headCount"></p><ol id="roster"></ol>
+<nav><button id="leaveRoom">Leave</button><button class="gold" id="launchRoom">Start ride</button></nav>
+</main>
+<p role="status" id="roomStatus"></p>
+<small>Up to 4 players · First to each gold beacon scores. Traffic and combat are local. Solo progress stays separate.</small>
+</article></section>
+<section id="intro">
+<header><span>✦　TONDO  /  MANILA</span><h1>SUNLINE<br><b>COURIER</b></h1></header>
+<button id="fullStart">⛶　Fullscreen</button><footer><p hidden id="record"></p><button class="gold" id="start">▶　Tap to Play</button> <button id="online">Multiplayer</button> <button hidden id="fresh">New game</button> <button id="test">♫　Test sound</button><p id="guide"></p></footer>
+</section>
+<section hidden id="movie"><button id="skip">Skip ▸</button><div id="sceneTitle"></div><div id="caption"></div></section>
+<section hidden id="confirm"><article><b>Start over?</b><p>Your saved missions and rewards in this browser will be replaced.</p><button class="gold" id="reset">Start over</button> <button id="cancel">Cancel</button></article></section>
+<section hidden id="dialog"><article><b>MIRA / COURT DISPATCH</b>
+<p id="line"></p><button class="gold" id="yes">Accept</button>
+<button id="no">Later</button></article></section>
+<section id="pause" hidden><article>
+<header><b>SUNLINE　 /　 PAUSED</b></header>
+<button class="gold" onclick="showPanel()">Resume</button>
+<button onclick="showPanel('atlas')">City map</button>
+<button id="fullPause">Fullscreen</button>
+<button onclick="showPanel('cheats')">Cheats</button>
+<button onclick="showPanel('settings')">Settings</button>
+<button id="roomMenu" hidden>Lobby &amp; invite</button><p id="pauseHint">Tap the minimap to mark a destination. Your progress saves in this browser.</p>
+</article></section>
+<section id="complete" hidden><article><header>✦　MISSION COMPLETE</header>
+<h2 id="payout"></h2><p id="after"></p><button class="gold" onclick="showPanel()">Continue</button></article></section>
+<section id="atlas" hidden><canvas width="600" height="600" id="cityMap"></canvas>
+<article><b>TONDO　 /　 MAP</b><p>Tap to drop a pin</p>
+<p>● You　<b>● Job</b><br><span style="color:#41ded8">● Ride</span>　<span style="color:#ff65ae">● Pin</span></p>
+<button id="clearPin">Clear pin</button> <button class="gold" onclick="showPanel()">Back</button></article></section>
+<section id="cheats" hidden><article>
+<header><b>CHEATS</b><button onclick="showPanel()">Resume</button></header>
+<nav><label><input type="checkbox" id="god"> God mode</label><label><input type="checkbox" id="infinite"> Infinite ammo (this session)</label>
+<label>Hour <output id="hourValue"></output> <input id="hour" type="range" min="0" max="23"></label>
+<label>Wanted <output id="starValue"></output> <input id="stars" type="range" min="0" max="6"></label>
+<label>Speed <select id="pace"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label>Jump <select id="leap"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<select id="rides" aria-label="Vehicle"></select><button id="spawn">Spawn ride</button>
+<button id="cash">+$1,000</button><button id="all">Give all weapons</button>
+<button id="peace">Clear wanted</button><button id="warp">Teleport to pin</button>
+<label><input id="noHeat" type="checkbox"> Never wanted (this session)</label>
+<label><input id="safeCars" type="checkbox"> Invincible cars</label>
+<button id="heal">Heal + armor</button><button id="fix">Repair ride</button>
+<button id="resetCheats">Reset cheats</button><button onclick="showPanel('settings')">Settings</button></nav>
+</article></section>
+<section id="settings" hidden><article>
+<header><b>GAME SETTINGS</b><button onclick="showPanel()">Resume</button></header>
+<nav>
+<label>Look speed <output id="lookV"></output><input type="range" id="look" min="50" max="200" step="10"></label>
+<label>Volume <output id="gainV"></output><input type="range" id="gain" min="0" max="100" step="5"></label>
+<label>Button size <output id="scaleV"></output><input type="range" id="scale" min="85" max="120" step="5"></label>
+<label><input type="checkbox" id="redFX"> Blood effects</label>
+<label><input type="checkbox" id="assist"> Aim assist</label>
+<button onclick="showPanel('cheats')">Edit cheats</button>
+<button id="defaults">Reset settings</button><button onclick="showPanel('pause')">Back</button></nav>
+</article></section>
+<section id="defeat" hidden><article><span>SUNLINE　 /　 LIGA COURT</span>
+<h2>WASTED</h2><p>Returning to the court…</p>
+<button id="revive" class="gold">Respawn</button></article></section>
+<output id="fullHelp" hidden>Fullscreen unavailable here. Open this site in Chrome and tap ⛶.<button id="dismissFull">OK</button></output>
+<pre hidden id="error"></pre>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/cannon-0.20.0.js"></script>
+<script src="js/software.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/surfaces.js"></script>
+<script src="js/city.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/movement.js"></script>
+<script src="js/coupe.js"></script>
+<script src="js/garage.js"></script>
+<script src="js/skid.js"></script>
+<script src="js/vehicle.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/citizens.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/traffic.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/rubble.js"></script>
+<script src="js/destruction.js"></script>
+<script src="js/dispatch.js"></script>
+<script src="js/options.js"></script>
+<script src="js/defeat.js"></script>
+<script src="js/pursuit.js"></script>
+<script src="js/rescue.js"></script>
+<script src="js/save.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/loop.js"></script>
+</html>

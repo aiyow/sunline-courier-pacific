@@ -1,0 +1,11 @@
+{
+ "name":"Sunline Courier",
+ "short_name":"Sunline",
+ "start_url":"./",
+ "scope":"./",
+ "display":"fullscreen",
+ "orientation":"landscape",
+ "background_color":"#101b2c",
+ "theme_color":"#101b2c",
+ "icons":[{"src":"sunline.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
