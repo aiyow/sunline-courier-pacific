@@ -1,0 +1,26 @@
+/* Place eight independent touch targets over the eight sectors. */
+#inventory{background:radial-gradient(circle,#07152254,#07121fcc)}
+body #inventory article,body.sideways #inventory article{
+ --size:min(94vmin,490px);
+ position:relative;width:var(--size);height:var(--size);padding:0;overflow:visible;
+ border-radius:50%;border:2px solid #ffda8599;
+ background:repeating-conic-gradient(from -22.5deg,#ffedb563 0 .42deg,#101928ec .42deg 45deg);
+ box-shadow:0 0 0 5px #11192688,0 10px 42px #050a12aa
+}
+#inventory #choices{display:block;position:absolute;inset:0}
+#inventory #choices button,#inventory #closeWheel{
+ position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:1px;background:none;border:none;box-shadow:none;
+ width:25%;height:24%;min-height:0;padding:0;font:700 clamp(10px,calc(var(--size)*.036),17px)/1.1 system-ui;
+ color:#fff;border-radius:40%;letter-spacing:0
+}
+#inventory #choices button:disabled{color:#acbac9;opacity:1}
+#inventory #choices svg{height:36%;width:72%}
+#inventory #choices button.picked,#inventory #choices button:enabled:hover{
+ color:#ffdb79;background:radial-gradient(ellipse,#da90234d,transparent 72%);text-shadow:0 1px 4px black
+}
+#inventory #choices button.picked svg{filter:drop-shadow(0 0 5px #ffc54a85)}
+#inventory small{font-size:.88em;font-weight:500;opacity:.9}
+#inventory #closeWheel{top:50%;left:50%;width:37%;height:37%;border-radius:50%;z-index:1;gap:5%;background:#0a1421;border:2px solid #ffcb5a;box-shadow:0 0 0 4px #040c1599}
+#closeWheel strong{font-size:1.24em;color:#ffce62}
+#closeWheel span{color:#8de7da}
