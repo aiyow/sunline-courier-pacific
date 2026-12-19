@@ -1,0 +1,22 @@
+name: Import Sunline source archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import original source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -q Sunline-Courier-Pacific-Complete-Source.zip -d "$RUNNER_TEMP/sunline"
+          cp -a "$RUNNER_TEMP/sunline/Sunline-Courier-Pacific/." .
+          git rm Sunline-Courier-Pacific-Complete-Source.zip
+          git add -- .gitignore .openai README.md build.mjs database.mjs drizzle game local.mjs package.json test.mjs worker
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import complete Sunline Courier Pacific source'
+          git push origin HEAD:main
